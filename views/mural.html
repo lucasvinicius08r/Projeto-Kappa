@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas histórias - Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mural.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/historias.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/perfil.js') }}" defer></script>{% endblock %}
+{% block corpo %}
+  <header>
+    <div class="quem">
+      <button type="button" id="avatar" aria-label="Ver meu perfil" aria-expanded="false" aria-controls="perfil"><img src="{{ url_for('static', filename='img/kappa-logo.jpg') }}" alt=""></button>
+      <span id="arroba-nome">@{{ perfil.nome }}</span>
+    </div>
+    <span class="logo">⛩️ KAPPA</span>
+    <button type="button" id="sair">Sair</button>
+  </header>
+  <main>
+    <section id="perfil" hidden>
+        <div class="perfil-topo">
+            <img class="perfil-foto" src="{{ url_for('static', filename='img/kappa-logo.jpg') }}" alt="">
+            <h2 id="p-nome">{{ perfil.nome }}</h2>
+        </div>
+        <dl class="dados">
+            <div><dt>E-mail</dt><dd id="p-email">{{ perfil.email }}</dd></div>
+            <div><dt>Telefone</dt><dd id="p-telefone">{{ perfil.telefone }}</dd></div>
+            {% if perfil.desde %}<div id="linha-desde"><dt>Se juntou a nós em:</dt><dd id="p-desde">{{ perfil.desde }}</dd></div>{% endif %}
+        </dl>
+        <form id="form-usuario"{% if perfil.usuario_trocado %} hidden{% endif %}>
+            <label for="novo-usuario">Novo nome de usuário</label>
+            <p class="dica">Você pode trocar uma única vez.</p>
+            <div class="linha-usuario">
+                <div class="campo-arroba"><span aria-hidden="true">@</span><input id="novo-usuario" maxlength="12" placeholder="Até 12 caracteres" autocomplete="off" required></div>
+                <button type="button" id="trocar-usuario">Trocar</button>
+            </div>
+        </form>
+        <p id="p-recado" role="status">{% if perfil.usuario_trocado %}Você já trocou seu nome de usuário.{% endif %}</p>
+    </section>
+    <h1 id="nome-mural">Minhas histórias</h1>
+    <input id="busca" type="search" placeholder="🔎 Procurar" aria-label="Procurar">
+    <button type="button" id="nova">+ Criar nova história</button>
+    <p id="recado" role="status"></p>
+    <div id="lista"></div>
+  </main>
+  <div id="folha-fundo" hidden>
+    <article id="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo" tabindex="-1">
+        <button type="button" id="folha-fechar" aria-label="Fechar">×</button>
+        <h2 id="folha-titulo"></h2>
+        <p id="folha-data"></p>
+        <div id="folha-texto"></div>
+    </article>
+  </div>
+  {# O controller entrega as histórias do usuário já dentro da página. #}
+  <script id="dados-historias" type="application/json">{{ historias|tojson }}</script>
+{% endblock %}

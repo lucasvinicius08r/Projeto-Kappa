@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Condições de uso - Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/Kappa.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/Kappa.js') }}" defer></script>{% endblock %}
+{% block corpo %}
+  <main id="main-container">
+    <h1>Condições de uso</h1>
+    <p>O Kappa é um projeto escolar que funciona como um bloco de notas para as suas histórias e ideias.</p><br>
+    <p><b>Seus dados:</b> guardamos nome de usuário, e-mail, telefone, senha, palavra secreta e suas histórias. A senha e a palavra secreta ficam protegidas. Usamos esses dados apenas para o site funcionar.</p><br>
+    <p><b>Suas anotações:</b> apenas a sua conta pode ver o que você escreve.</p><br>
+    <p><b>Cuidados:</b> não conte sua senha nem sua palavra secreta para ninguém e guarde uma cópia das informações mais importantes.</p><br>
+    <p><input type="checkbox" id="aceito" autocomplete="off"><label for="aceito">Li e aceito os termos de uso</label></p><br>
+    <p><button type="button" id="continuar" disabled>Continuar</button></p><br>
+    <p><a href="{{ url_for('paginas.inicio') }}">Página inicial</a></p>
+  </main>
+{% endblock %}

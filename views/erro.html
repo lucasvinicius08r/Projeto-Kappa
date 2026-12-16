@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/Kappa.css') }}">{% endblock %}
+{% block corpo %}
+  <main id="main-container">
+    <h1>{{ mensagem }}</h1>
+    <p><a href="{{ url_for('paginas.cadastro') }}">Voltar ao cadastro</a> | <a href="{{ url_for('paginas.login') }}">Entrar</a> | <a href="{{ url_for('paginas.inicio') }}">Página inicial</a></p>
+  </main>
+{% endblock %}

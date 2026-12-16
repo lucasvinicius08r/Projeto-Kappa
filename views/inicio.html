@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">{% endblock %}
+{% block corpo %}
+    
+  <header>
+    <div class="container">
+        <span class="logo">KAPPA</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class=" container hero">
+        <img class="mascote" src="{{ url_for('static', filename='img/kappa-logo.jpg') }}" alt="Logo do Kappa">
+        <h1>Bem-vindo, jovem samurai.</h1>
+        <div class="acoes"><a href="{{ url_for('paginas.condicoes') }}">Cadastro</a> <a href="{{ url_for('paginas.login') }}">Entrar</a></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 - Este site é um projeto feito por alunos.</p>
+  </footer>
+{% endblock %}

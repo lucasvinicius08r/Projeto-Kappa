@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/Kappa.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/Kappa.js') }}" defer></script>{% endblock %}
+{% block corpo %}
+ 
+    <main id="main-container">
+        <p class="voltar"><a href="{{ url_for('paginas.inicio') }}">← Página inicial</a></p>
+        <h1>Cadastre-se caso queira virar um de nós</h1>
+        <form id="register-form" method="post" action="{{ url_for('auth.cadastrar') }}">
+            <div class="full-box">
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" placeholder="Digite seu e-mail, guerreiro." required>
+            </div>
+            <div class="full-box">
+                <label for="phone">Telefone</label>
+                <input type="text" name="phone" id="phone" placeholder="Digite seu telefone, guerreiro." required>
+            </div>
+            <div class="full-box">
+                <label for="secret">Palavra secreta</label>
+                <div class="campo-senha campo-usuario"><input type="text" name="secret" id="secret" maxlength="10" placeholder="Até 10 caracteres" autocomplete="off" autocapitalize="off" required><span id="conta-secret" class="conta" aria-hidden="true">0/10</span></div>
+                <p id="erro-secret" class="erro-limite" role="alert" hidden>Número de caracteres excedido.</p>
+            </div>
+            <div class="full-box">
+                <label for="name">Nome de usuário</label>
+                <div class="campo-senha campo-usuario com-arroba"><span class="arroba" aria-hidden="true">@</span><input type="text" name="name" id="name" maxlength="12" autocomplete="username" aria-describedby="erro-usuario" autocapitalize="off" required><span id="conta-usuario" class="conta" aria-hidden="true">0/12</span></div>
+                <p id="erro-usuario" class="erro-limite" role="alert" hidden>Número de caracteres excedido.</p>
+            </div>
+            <div class="half-box spacing">
+                <label for="password">Senha</label>
+                <div class="campo-senha"><input type="password" name="password" id="password" placeholder="Digite sua senha, guerreiro." minlength="8" required><button type="button" class="olho" data-alvo="password" aria-label="mostrar senha" aria-pressed="false">👁</button></div>
+            </div>
+            <div class="half-box">
+                <label for="passconfirmation">Repita a senha</label>
+                <div class="campo-senha"><input type="password" name="passconfirmation" id="passconfirmation" placeholder="Pode confirmar a senha, guerreiro?" minlength="8" required><button type="button" class="olho" data-alvo="passconfirmation" aria-label="mostrar senha" aria-pressed="false">👁</button></div>
+            </div>
+            <div class="full-box">
+                <input type="checkbox" name="agreement" id="agreement" required>
+                <label for="agreement" id="agreement-label">Eu li e aceito as <a href="{{ url_for('paginas.condicoes') }}">suas condições</a></label>
+            </div>
+            <div class="botoes"><button id="btnregistrar">Registrar</button><button type="button" id="btnentrar">Entrar</button></div>
+          </form>
+
+    </main>
+{% endblock %}

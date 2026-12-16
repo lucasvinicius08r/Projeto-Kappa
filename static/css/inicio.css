@@ -1,0 +1,131 @@
+*{
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: Arial, sans-serif;   
+}
+
+body {
+  background-image: url("../img/fundo-torii.svg") ;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #0a8cf7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header {
+    background-color: rgb(21, 255, 0);
+    color: #0a8cf7;
+    padding: 20px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;  
+}
+
+.nave a {
+    color: rgb(8, 8, 8);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nave a:hover{
+  color: rgb(255, 0, 242);
+}
+
+.main-container {
+  -ms-flex-align: center;
+  gap: 20px;
+}
+
+.hero {
+  flex-direction: column;
+  gap: 20px;  
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: rgb(255, 0, 255);  
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: aqua;  
+}
+
+.btn-cta {
+ display: inline-block;
+ background-color: rgb(0, 128, 17);
+ color: #0a8cf7;
+ padding: 12px 24px;
+ border-radius: 6px;
+ text-decoration: none;
+ font-weight: bold;
+ margin-top: 10px;
+}
+
+.footer {
+  background-color: green; 
+  color: aqua;
+  text-align: center;
+  position: absolute;
+  bottom: 0; 
+  width: 100%;
+}
+/* cores suaves */
+body{ color: #1f2937; }
+header{ background-color: rgba(255, 255, 255, 0.92); color: #1f2937; }
+.nave a{ color: #374151; }
+.nave a:hover{ color: #b3202a; }
+.hero h1{ color: #1f2937; margin-top: 24px; }
+.hero a{ color: #fff; background-color: #b3202a; padding: 10px 24px; border-radius: 6px; text-decoration: none; }
+.footer{ background-color: #1f2937; color: #f3f4f6; padding: 10px 0; }
+
+header .container{
+    justify-content: center;
+}
+
+/* histórias */
+.footer{ position: static; margin-top: auto; }
+body{ min-height: 100vh; display: flex; flex-direction: column; background-attachment: fixed; }
+.historias{ width: 90%; max-width: 900px; margin: 30px auto; }
+#form-historia{ display: flex; flex-direction: column; gap: 10px; max-width: 500px; margin: 0 auto; }
+#form-historia, .nota{ background: rgba(255,255,255,0.94); border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+#titulo, #texto{ border: 1px solid #d1d5db; border-radius: 6px; padding: 10px; font-size: 1rem; resize: vertical; }
+.historias button{ border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; background: #e5e7eb; color: #1f2937; }
+#form-historia #criar{ background: #b3202a; color: #fff; align-self: flex-end; }
+#recado{ text-align: center; margin: 10px 0; font-weight: bold; }
+#lista{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.nota{ display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.nota p{ white-space: pre-wrap; flex: 1; }
+.nota div{ display: flex; gap: 6px; flex-wrap: wrap; }
+
+.topo{ text-align: right; margin-bottom: 10px; }
+
+body{ background-position: center; }
+.hero h1{ color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); text-align: center; font-size: clamp(1.6rem, 6vw, 2.5rem); }
+
+header{ position: relative; }
+.termos{ position: absolute; right: 16px; top: 50%; transform: translateY(-50%); padding: 7px 14px; border-radius: 6px; background: #b3202a; color: #fff; text-decoration: none; font-size: 0.9rem; z-index: 1; }
+
+.hero a{ background-color: #2563eb; }
+
+.termos{ background-color: #2563eb; }
+
+.mascote{ display: block; width: clamp(120px, 30vw, 180px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 24px auto 0; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+
+.mascote{ width: clamp(90px, 22vw, 130px); }
+
+.acoes{ display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+.acoes a{ width: 130px; box-sizing: border-box; text-align: center; }

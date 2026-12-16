@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas histórias - Kappa{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/historias.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/historias.js') }}" defer></script>{% endblock %}
+{% block corpo %}
+  <main id="main-container">
+    <header>
+        <span class="logo">⛩️ KAPPA</span>
+        <button type="button" id="voltar">← Minhas histórias</button>
+    </header>
+    <h1>Escreva sua história, guerreiro</h1>
+    <p class="sub">Cada jornada merece ser contada.</p>
+
+    <form id="form-historia">
+        <label for="titulo" class="rotulo-titulo">Título <small id="letras-titulo">0 / 500</small></label>
+        <input id="titulo" maxlength="500" placeholder="Dê um nome à sua história">
+        <label for="texto">História</label>
+        <textarea id="texto" maxlength="5000" rows="5" placeholder="Era uma vez, aos pés do Monte Fuji..." required></textarea>
+        <label for="cor">Cor do cartão</label>
+        <select id="cor">
+            <option value="">Automática</option>
+            <option value="amarelo">Amarelo</option>
+            <option value="laranja">Laranja</option>
+            <option value="turquesa">Turquesa</option>
+            <option value="verde">Verde</option>
+            <option value="rosa">Rosa</option>
+        </select>
+        <div class="rodape-form">
+            <span id="letras">0 / 5000</span>
+            <button id="criar">Criar</button>
+        </div>
+    </form>
+    <p id="recado" role="status"></p>
+
+    <footer>&copy; 2026 - Este site é um projeto feito por alunos.</footer>
+  </main>
+{% endblock %}

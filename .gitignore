@@ -1,0 +1,8 @@
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Banco de dados local
+*.db
+*.sqlite3
+*.sqbpro

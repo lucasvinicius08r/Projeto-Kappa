@@ -1,0 +1,206 @@
+/*geral*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Helvetica, sans-serif;
+    color: rgb(0, 0, 0);
+    border: none
+}
+
+body {
+    
+    background-image: url("../img/fundo-pagode.svg") ;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+ 
+input[type="text"], input[type="email"], input[type="password"]{
+    width: 250px;
+}
+
+input, label {
+    display: block;
+    width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgb(31, 116, 108);
+    outline-offset: 2px;
+}
+
+/* Campos de texto: sem retângulo; o foco aparece como sublinhado verde mais grosso. */
+input:focus-visible {
+    outline: none;
+}
+
+a {
+    color: rgb(0, 0, 0);
+}
+
+
+
+#main-container{
+    width:500px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: rgba(17, 201, 130, 0.514);
+    background-position: center;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+#main-container h1{
+    text-align: center;
+    margin-bottom: 30px;
+    font-size:20px; /* adaptada ao elemento*/
+}
+
+form{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+label{
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input{
+    border-bottom: 2px solid blue;
+    padding: 8px 12px;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+input:focus{
+    border-color: rgb(31, 116, 108);
+    box-shadow: 0 3px 0 0 rgb(31, 116, 108);
+}
+
+input[type="submit"]{
+    background-color: rgb(24, 185, 118);
+    color: rgb(20, 196, 122);
+    border: none;
+    border-radius: 20px;
+    height: 40px;
+    cursor: pointer;
+}
+
+#agreement{
+    margin-right: 5px;
+}
+
+#agreement, #agreement-label{
+    display: inline-block;
+    width: auto;
+}
+
+/* validações*/
+.error-validation{
+color: red;
+position: absolute;
+top: 57px;
+font-size: 8rem;
+}
+
+.template{
+    display: none;
+}
+
+/* olho para mostrar a senha */
+.campo-senha{
+    position: relative;
+    width: 250px;
+    margin-bottom: 40px;
+}
+
+.campo-senha input[type]{
+    margin-bottom: 0;
+    padding-right: 44px;
+}
+
+.olho{
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.olho[aria-pressed="true"]{
+    background: rgba(17, 201, 130, 0.5);
+    border-radius: 50%;
+}
+
+.voltar{
+    margin-bottom: 15px;
+}
+
+.botoes{
+    display: flex;
+    gap: 10px;
+}
+
+.botoes button{
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#register-form{
+    flex-direction: column;
+    align-items: center;
+}
+
+body{ background-size: cover; background-position: center; background-attachment: fixed; min-height: 100vh; }
+#main-container{ width: min(500px, 100% - 24px); background-color: rgba(200, 242, 224, 0.92); }
+.campo-senha, .full-box, .half-box{ max-width: 100%; }
+
+#aceito{ width: auto; margin: 0 8px 0 0; }
+label[for="aceito"]{ display: inline; }
+#continuar{ background: #2563eb; color: #fff; padding: 10px 22px; border-radius: 6px; cursor: pointer; }
+#continuar:disabled{ opacity: 0.45; cursor: not-allowed; }
+
+/* caixa no meio da tela, na vertical */
+body{ display: flex; flex-direction: column; min-height: 100vh; padding: 20px 0; box-sizing: border-box; }
+#main-container{ margin: auto; flex: none; height: auto; min-height: 0; }
+label[for="aceito"]{ width: auto; }
+
+/* campos mais largos, para os textos caberem */
+#register-form input[type="email"], #register-form input[type="text"], #register-form input[type="password"], .campo-senha{ width: 320px; max-width: 100%; }
+.campo-senha input[type]{ width: 100%; }
+#conta-usuario{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #555; }
+.campo-usuario input[type]{ padding-right: 56px; }
+#erro-usuario{ color: #c00000; font-size: 13px; font-weight: bold; margin: -34px 0 24px; }
+#erro-usuario[hidden]{ display: none; }
+#conta-usuario.passou, #erro-usuario{ color: #c00000; }
+
+#passconfirmation::placeholder{ font-size: 14px; }
+
+.link-senha{ margin-top: 14px; }
+.botao-senha{ display: inline-block; background: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+.erro-campo{ color: #c00000; font-size: 13px; font-weight: bold; margin: -34px 0 24px; max-width: 320px; }
+.erro-campo[hidden]{ display: none; }
+#recado-senha{ width: 100%; text-align: center; font-weight: bold; margin-top: 12px; }
+
+.conta{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #555; }
+.conta.passou, .erro-limite{ color: #c00000; }
+.erro-limite{ font-size: 13px; font-weight: bold; margin: -34px 0 24px; }
+.erro-limite[hidden]{ display: none; }
+.arroba{ position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: bold; color: #555; pointer-events: none; }
+.com-arroba input[type]{ padding-left: 32px; }
+
+p:has(> #aceito){ display: flex; align-items: center; }
+p:has(> #aceito) input, p:has(> #aceito) label{ margin-bottom: 0; }
+
+/* botões do cadastro: mesma cor e mesmo tamanho */
+.botoes button, .botao-senha{ width: 140px; height: 38px; padding: 0; box-sizing: border-box; background: #fff; color: #000; border-radius: 6px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+.botoes button:hover, .botao-senha:hover{ background: #e0fff2; }
